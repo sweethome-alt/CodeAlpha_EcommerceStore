@@ -120,6 +120,7 @@ app.delete('/api/products/:id', (req, res) => {
   res.json({ message: 'Product deleted' });
 });
 
-app.listen(3000, () => {
-  console.log('Open http://localhost:3000');
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log('Open http://localhost:' + PORT);
 });
