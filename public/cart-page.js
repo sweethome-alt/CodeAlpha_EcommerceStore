@@ -31,9 +31,8 @@ async function placeOrder() {
   const data = await response.json();
   document.getElementById('message').textContent = data.message;
 
-  if (data.success) {
+    if (data.success) {
     localStorage.removeItem('cart');
-    document.getElementById('items').innerHTML = '';
-    document.getElementById('total').textContent = 'Total: ₹0';
+    location.href = 'orders.html?placed';
   }
 }

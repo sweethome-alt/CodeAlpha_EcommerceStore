@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign up | Artful Tan</title>
+  <title>Register | Artful Tan</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="auth">
+<body class="register-page">
   <div class="box">
-    <a class="logo" href="index.html">Artful Tan</a>
-    <h2>Join Artful Tan</h2>
-    <input id="username" placeholder="Username">
-    <input id="password" type="password" placeholder="Password">
-    <button onclick="send('register')">Sign up</button>
+    <h1>Join Artful Tan 🎨</h1>
+    <p>Step 1: create your account. Step 2: log in.</p>
+    <input id="username" placeholder="Choose a username">
+    <input id="password" type="password" placeholder="Create a password">
+    <input id="confirm" type="password" placeholder="Type the password again">
+    <button onclick="send('register')">Create my account</button>
     <p id="message"></p>
-    <p>Have an account? <a href="login.html"><b>Login</b></a></p>
+    <p>Already registered? <a href="login.html"><b>Log in</b></a></p>
   </div>
   <script src="login.js"></script>
 </body>

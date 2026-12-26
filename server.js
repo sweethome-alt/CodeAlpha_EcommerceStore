@@ -120,6 +120,32 @@ app.delete('/api/products/:id', (req, res) => {
   res.json({ message: 'Product deleted' });
 });
 
+try { db.exec("ALTER TABLE orders ADD COLUMN status TEXT DEFAULT 'Pending'"); } catch (e) {}
+
+app.get('/api/session', (req, res) => {
+  res.json({ loggedIn: !!req.session.userId, isAdmin: req.session.isAdmin === true });
+});
+
+app.post('/api/logout', (req, res) => {
+  req.session.destroy(() => res.json({ ok: true }));
+});
+
+app.get('/api/admin/orders', (req, res) => {
+  if (!req.session.isAdmin) return res.status(403).json([]);
+  res.json(db.prepare('SELECT orders.*, users.username FROM orders JOIN users ON users.id = orders.user_id ORDER BY orders.id DESC').all());
+});
+
+app.get('/api/my-orders', (req, res) => {
+  if (!req.session.userId) return res.json([]);
+  res.json(db.prepare('SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC').all(req.session.userId));
+});
+
+app.put('/api/admin/orders/:id', (req, res) => {
+  if (!req.session.isAdmin) return res.status(403).json({});
+  db.prepare("UPDATE orders SET status = CASE status WHEN 'Pending' THEN 'Accepted' WHEN 'Accepted' THEN 'Shipped' ELSE 'Delivered' END WHERE id = ?").run(req.params.id);
+  res.json({ ok: true });
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log('Open http://localhost:' + PORT);
